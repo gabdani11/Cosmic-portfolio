@@ -4,9 +4,10 @@ import './App.css'
 import gsap from 'gsap'
 import { SplitText } from "gsap/SplitText";
 import { useEffect } from 'react';
-import Banner from './Components/Banner.jsx';
+import Section2 from './Components/Section2.jsx';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const App = () => {
-  gsap.registerPlugin(SplitText);
+  gsap.registerPlugin(ScrollTrigger);
 
  useEffect(() => {
   gsap.registerPlugin(SplitText);
@@ -20,6 +21,7 @@ const App = () => {
     ease: "power4.out",
     stagger: 0.12,
   });
+
 
   // Navbar item hover animations
   const navbarItems = document.querySelectorAll(".navbar-items");
@@ -47,9 +49,9 @@ const App = () => {
 
   return (
     <div>
-  <div className='main h-[80vh] w-full flex flex-col items-center justify-between overflow-hidden bg-[url(/image11.jpg)] bg-cover bg-center bg-no-repeat'>
+  <div className='main h-[80vh] w-full flex flex-col items-center justify-between overflow-hidden bg-[url(/image11.jpg)] bg-cover bg-center bg-no-repeat bg-fixed'>
         <div className="navbar w-full">
-          <ul className='navbar-list text-neutral-500 text-[18px] flex justify-between p-2 font-sans'>
+          <ul className='navbar-list text-neutral-200 text-[18px] flex justify-between p-2 font-sans'>
             <li className='navbar-items cursor-pointer overflow-hidden'><a href='#'>Home</a></li>
             <li className='navbar-items cursor-pointer overflow-hidden'><a href='#'>About</a></li>
             <li className='navbar-items cursor-pointer overflow-hidden'><a href='#'>Project</a></li>
@@ -60,7 +62,7 @@ const App = () => {
         <h1 className='hero-heading text-neutral-50 text-[30rem] leading-[0.8] overflow-hidden relative translate-y-[10rem]'>Portfolio</h1>
         </div>
       </div>
-      <Banner />
+      <Section2 />
 
     </div>
   )
